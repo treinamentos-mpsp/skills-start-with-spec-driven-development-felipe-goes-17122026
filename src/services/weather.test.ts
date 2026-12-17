@@ -66,7 +66,7 @@ describe("fetchWeather", () => {
       ],
       temperature_2m_max: [28, 29, 27, 26, 30, 25, 24],
       temperature_2m_min: [18, 19, 17, 16, 20, 15, 14],
-      weather_code: [0, 1, 2, 3, 61, 95, 0],
+      weather_code: [0, 1, 2, 3, 61, 95, 45],
     };
     const fetchMock = vi
       .spyOn(globalThis, "fetch")
@@ -82,6 +82,8 @@ describe("fetchWeather", () => {
 
     const url = new URL(fetchMock.mock.calls[0][0] as string);
     expect(url.hostname).toBe("api.open-meteo.com");
+    expect(url.searchParams.get("latitude")).toBe(String(location.latitude));
+    expect(url.searchParams.get("longitude")).toBe(String(location.longitude));
     expect(url.searchParams.get("current")).toContain("temperature_2m");
     expect(url.searchParams.get("daily")).toBe(
       "temperature_2m_max,temperature_2m_min,weather_code",
