@@ -109,3 +109,18 @@ E2E para detectar regressão do clima atual.
   `src/components/WeatherCard.tsx` precisa mudar nesta correção.
 - **Revalidação esperada:** repetir lint, build, Vitest e Playwright até todos
   ficarem verdes.
+
+### Feedback do workflow Step 9
+
+- **Sintoma:** a execução `50140150323` terminou em `startup_failure` sem
+  iniciar jobs; as validações locais passaram.
+- **Hipótese:** o workflow chamador limita `contents` a leitura, enquanto o
+  workflow reutilizável de conclusão declara `contents: write`.
+- **Decisão:** com autorização, conceder `contents: write` apenas ao job que
+  chama o workflow reutilizável e manter `issues: write`. A execução confirmará
+  ou refutará a hipótese. O workflow pode atualizar o README da branch padrão e
+  encerrar a issue do exercício.
+- **Artefatos derivados:** workflow do Step 9 e registro de feedback; a spec e
+  as tasks de produto não mudam.
+- **Revalidação esperada:** executar novamente o Step 9 e verificar sua conclusão
+  e os checks do PR.
