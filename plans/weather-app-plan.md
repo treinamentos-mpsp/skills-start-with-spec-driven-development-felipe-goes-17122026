@@ -24,6 +24,7 @@ flowchart LR
 - `Location`: identidade, nome, coordenadas, país e região opcional.
 - `WeatherData.location`: localização selecionada.
 - `WeatherData.current`: temperatura, sensação, código WMO, vento e umidade.
+- `WeatherData.daily`: datas, máximas, mínimas e códigos WMO da previsão.
 - `AsyncState<T>`: estados `idle`, `loading`, `success` e `error`.
 
 O modelo da baseline não contém dados diários.
