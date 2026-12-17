@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import type { WeatherData } from "../types/weather";
 import { WeatherCard } from "./WeatherCard";
@@ -32,7 +32,7 @@ const weather: WeatherData = {
     ],
     temperature_2m_max: [28, 29, 27, 26, 30, 25, 24],
     temperature_2m_min: [18, 19, 17, 16, 20, 15, 14],
-    weather_code: [0, 1, 2, 3, 61, 95, 0],
+    weather_code: [0, 1, 2, 3, 61, 95, 45],
   },
 };
 
@@ -54,16 +54,27 @@ describe("WeatherCard", () => {
     const forecast = screen.getByRole("region", {
       name: "Previsão de 7 dias para São Paulo",
     });
-    const entries = forecast.querySelectorAll("li");
+    const entries = within(forecast).getAllByRole("listitem");
 
     expect(entries).toHaveLength(7);
-    expect(entries[0]).toHaveTextContent("17/12/2026");
-    expect(entries[0]).toHaveTextContent("Céu limpo");
-    expect(entries[0]).toHaveTextContent("28°C");
-    expect(entries[0]).toHaveTextContent("18°C");
-    expect(entries[5]).toHaveTextContent("22/12/2026");
-    expect(entries[5]).toHaveTextContent("Tempestade");
-    expect(entries[5]).toHaveTextContent("25°C");
-    expect(entries[5]).toHaveTextContent("15°C");
+    const expected = [
+      ["17/12/2026", "Céu limpo", "28°C", "18°C"],
+      ["18/12/2026", "Principalmente limpo", "29°C", "19°C"],
+      ["19/12/2026", "Parcialmente nublado", "27°C", "17°C"],
+      ["20/12/2026", "Encoberto", "26°C", "16°C"],
+      ["21/12/2026", "Chuva fraca", "30°C", "20°C"],
+      ["22/12/2026", "Tempestade", "25°C", "15°C"],
+      ["23/12/2026", "Névoa", "24°C", "14°C"],
+    ];
+
+    expected.forEach(([date, description, max, min], index) => {
+      expect(entries[index]).toHaveTextContent(date);
+      expect(entries[index]).toHaveTextContent(description);
+      expect(entries[index]).toHaveTextContent(max);
+      expect(entries[index]).toHaveTextContent(min);
+      expect(
+        within(entries[index]).getByRole("img", { name: description }),
+      ).toBeVisible();
+    });
   });
 });
