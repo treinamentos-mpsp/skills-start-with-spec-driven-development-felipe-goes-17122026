@@ -37,3 +37,13 @@ Registrar o diagnóstico no plano e aplicar o formatter mínimo em
 
 Os comandos `pnpm lint`, `pnpm build`, `pnpm test` e `pnpm test:e2e` foram
 repetidos após a correção de formatação e todos terminaram verdes.
+
+## Iteração de validação do Step 8
+
+Em 17/12/2026, após a ampliação dos testes de serviço, componente e E2E,
+`pnpm lint` e `pnpm build` passaram; `pnpm test` aprovou 23 testes e
+`pnpm test:e2e` aprovou 5 testes. Os comandos `pnpm validate:sdd feedback` e
+`pnpm validate:sdd full` também passaram.
+
+Nenhum critério apresentou falha nesta iteração. A decisão é seguir para o
+review sem replanejamento ou alterações de comportamento.
