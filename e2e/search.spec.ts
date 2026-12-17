@@ -22,7 +22,7 @@ const daily = {
   ],
   temperature_2m_max: [28, 29, 27, 26, 30, 25, 24],
   temperature_2m_min: [18, 19, 17, 16, 20, 15, 14],
-  weather_code: [0, 1, 2, 3, 61, 95, 0],
+  weather_code: [0, 1, 2, 3, 61, 95, 45],
 };
 
 test.beforeEach(async ({ page }) => {
@@ -81,14 +81,24 @@ test("CA5.1-CA5.3: apresenta a previsão diária de sete dias", async ({
 
   const entries = forecast.getByRole("listitem");
   await expect(entries).toHaveCount(7);
-  await expect(entries.nth(0)).toContainText("17/12/2026");
-  await expect(entries.nth(0)).toContainText("Céu limpo");
-  await expect(entries.nth(0)).toContainText("28°C");
-  await expect(entries.nth(0)).toContainText("18°C");
-  await expect(entries.nth(5)).toContainText("22/12/2026");
-  await expect(entries.nth(5)).toContainText("Tempestade");
-  await expect(entries.nth(5)).toContainText("25°C");
-  await expect(entries.nth(5)).toContainText("15°C");
+  const expected = [
+    ["17/12/2026", "Céu limpo", "28°C", "18°C"],
+    ["18/12/2026", "Principalmente limpo", "29°C", "19°C"],
+    ["19/12/2026", "Parcialmente nublado", "27°C", "17°C"],
+    ["20/12/2026", "Encoberto", "26°C", "16°C"],
+    ["21/12/2026", "Chuva fraca", "30°C", "20°C"],
+    ["22/12/2026", "Tempestade", "25°C", "15°C"],
+    ["23/12/2026", "Névoa", "24°C", "14°C"],
+  ];
+
+  for (const [index, [date, description, max, min]] of expected.entries()) {
+    const entry = entries.nth(index);
+    await expect(entry).toContainText(date);
+    await expect(entry).toContainText(description);
+    await expect(entry).toContainText(max);
+    await expect(entry).toContainText(min);
+    await expect(entry.getByRole("img", { name: description })).toBeVisible();
+  }
 });
 
 test("CA1.4: apresenta erro quando a busca de cidades falha", async ({
