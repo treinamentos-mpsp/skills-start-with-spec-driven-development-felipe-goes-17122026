@@ -20,4 +20,8 @@
 A mudança está pronta para PR. Lint, build, 23 testes Vitest e 5 testes
 Playwright passaram. O único feedback vermelho foi uma divergência de formatação
 registrada no plano antes da correção; não houve alteração de contrato ou
-comportamento. Não permanecem riscos residuais conhecidos.
+comportamento. Os testes de componente e E2E verificam máxima, mínima e condição
+em cada uma das sete entradas.
+
+Como risco residual, as integrações são testadas com fixtures e não verificam a
+disponibilidade ou eventuais mudanças na resposta real da Open-Meteo.
